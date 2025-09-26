@@ -1,0 +1,92 @@
+// Variables globales
+let timerInterval = null;
+let timerCount = 8;
+
+// Mostrar pantalla específica
+function showScreen(screenId) {
+    // Ocultar todas las pantallas
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+    
+    // Mostrar la pantalla seleccionada
+    document.getElementById(screenId + '-screen').classList.add('active');
+    
+    // Reiniciar el temporizador si estamos en la pantalla de procesamiento
+    if (screenId === 'processing') {
+        resetTimer();
+    }
+}
+
+// Iniciar sesión
+function login() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (email && password) {
+        alert('¡Inicio de sesión exitoso! Bienvenido a FreeAI.');
+        showScreen('processing');
+    } else {
+        alert('Por favor, completa todos los campos.');
+    }
+}
+
+// Registrar usuario
+function register() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (email && password) {
+        alert('¡Cuenta creada exitosamente! Ahora puedes iniciar sesión.');
+    } else {
+        alert('Por favor, completa todos los campos.');
+    }
+}
+
+// Procesar imagen
+function processImage() {
+    const fileInput = document.getElementById('file-input');
+    if (fileInput.files.length > 0) {
+        alert('Imagen cargada exitosamente. Procesando...');
+        startTimer();
+    }
+}
+
+// Iniciar temporizador
+function startTimer() {
+    timerCount = 8;
+    updateTimerDisplay();
+    
+    if (timerInterval) {
+        clearInterval(timerInterval);
+    }
+    
+    timerInterval = setInterval(() => {
+        timerCount--;
+        updateTimerDisplay();
+        
+        if (timerCount <= 0) {
+            clearInterval(timerInterval);
+            alert('¡Procesamiento completado! Tu imagen ha sido mejorada y animada.');
+        }
+    }, 1000);
+}
+
+// Actualizar visualización del temporizador
+function updateTimerDisplay() {
+    document.getElementById('timer').textContent = timerCount + 's';
+}
+
+// Reiniciar temporizador
+function resetTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+    }
+    timerCount = 8;
+    updateTimerDisplay();
+}
+
+// Suscribirse a Premium
+function subscribe() {
+    alert('¡Gracias por tu interés en FreeAI Premium!\n\nEsta es una demostración. En una versión real, aquí se procesaría tu pago.');
+}
